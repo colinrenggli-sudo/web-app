@@ -1,0 +1,216 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int       @id @default(autoincrement()) @map("user_id")
+  firstname String
+  surname   String
+  password  String
+  email     String    @unique
+  createdAt DateTime  @default(now()) @map("create_at")
+  goal      String?
+  problem   String?
+  birthdate String
+
+  workoutPlans      WorkoutPlan[]
+  completedWorkouts CompletedWorkout[]
+
+  @@map("User")
+}
+
+model Trainer {
+  id        Int    @id @default(autoincrement()) @map("trainer_id")
+  firstname String
+  surname   String
+  password  String
+  email     String @unique
+
+  workoutPlans WorkoutPlan[]
+
+  @@map("Trainer")
+}
+
+model Exercise {
+  id               Int     @id @default(autoincrement()) @map("exercise_id")
+  name             String
+  exerciseCategory String  @map("exercise_category")
+  templateId       Int?    @map("template_id")
+  movementPatternId Int?   @map("movement_pattern_id")
+  brandId          Int?    @map("brand_id")
+  modelNumber      String? @map("model_number")
+  cardioTypeId     Int?    @map("cardio_type_id")
+  imagePath        String  @map("image_path")
+
+  template        MachineExerciseTemplate? @relation(fields: [templateId], references: [id])
+  brand           Brand?                   @relation(fields: [brandId], references: [id])
+  cardioType      CardioType?              @relation(fields: [cardioTypeId], references: [id])
+  muscles         ExerciseMuscle[]
+  locations       ExerciseLocation[]
+  workoutExercises WorkoutPlanExercise[]
+  completedExercises CompletedExercise[]
+
+  @@map("exercise")
+}
+
+model Muscle {
+  id         Int    @id @default(autoincrement()) @map("muscle_id")
+  muscleName String @map("muscle_name")
+
+  exerciseMuscles ExerciseMuscle[]
+  templateMuscles TemplateMuscle[]
+
+  @@map("muscle")
+}
+
+model ExerciseMuscle {
+  id         Int     @id @default(autoincrement()) @map("exercise_muscle_id")
+  exerciseId Int     @map("exercise_id")
+  muscleId   Int     @map("muscle_id")
+  isPrimary  Boolean @default(false) @map("is_primary")
+
+  exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  muscle   Muscle   @relation(fields: [muscleId], references: [id])
+
+  @@map("exercise_muscle")
+}
+
+model Location {
+  id           Int     @id @default(autoincrement()) @map("location_id")
+  locationName String  @map("location_name")
+  address      String?
+
+  exercises    ExerciseLocation[]
+  workoutPlans WorkoutPlan[]
+
+  @@map("location")
+}
+
+model ExerciseLocation {
+  exerciseId Int @map("exercise_id")
+  locationId Int @map("location_id")
+
+  exercise Exercise @relation(fields: [exerciseId], references: [id])
+  location Location @relation(fields: [locationId], references: [id])
+
+  @@id([exerciseId, locationId])
+  @@map("exercise_location")
+}
+
+model Brand {
+  id        Int    @id @default(autoincrement()) @map("brand_id")
+  brandName String @map("brand_name")
+
+  exercises Exercise[]
+
+  @@map("brand")
+}
+
+model CardioType {
+  id             Int    @id @default(autoincrement()) @map("cardio_type_id")
+  cardioTypeName String @map("cardio_type_name")
+
+  exercises Exercise[]
+
+  @@map("cardio_type")
+}
+
+model MachineExerciseTemplate {
+  id                Int    @id @default(autoincrement()) @map("template_id")
+  name              String
+  movementPatternId Int?   @map("movement_pattern_id")
+
+  exercises Exercise[]
+  muscles   TemplateMuscle[]
+
+  @@map("machine_exercise_template")
+}
+
+model TemplateMuscle {
+  id         Int     @id @default(autoincrement()) @map("template_muscle_id")
+  templateId Int     @map("template_id")
+  muscleId   Int     @map("muscle_id")
+  isPrimary  Boolean @default(false) @map("is_primary")
+
+  template MachineExerciseTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  muscle   Muscle                  @relation(fields: [muscleId], references: [id])
+
+  @@map("template_muscle")
+}
+
+model MovementPattern {
+  id                  Int    @id @default(autoincrement()) @map("movement_pattern_id")
+  movementPatternName String @map("movement_pattern_name")
+
+  @@map("movement_pattern")
+}
+
+model WorkoutPlan {
+  id         Int       @id @default(autoincrement()) @map("workoutplan_id")
+  userId     Int?      @map("user_id")
+  trainerId  Int?      @map("trainer_id")
+  name       String
+  createdAt  DateTime  @default(now()) @map("created_at")
+  lastUsed   DateTime? @map("last_used")
+  locationId Int?      @default(1) @map("location_id")
+
+  user       User?     @relation(fields: [userId], references: [id])
+  trainer    Trainer?  @relation(fields: [trainerId], references: [id])
+  location   Location? @relation(fields: [locationId], references: [id])
+  exercises  WorkoutPlanExercise[]
+  completedWorkouts CompletedWorkout[]
+
+  @@map("workoutplan")
+}
+
+model WorkoutPlanExercise {
+  id            Int     @id @default(autoincrement())
+  workoutPlanId Int     @map("workoutplan_id")
+  exerciseId    Int     @map("exercise_id")
+  exerciseOrder Int     @default(0) @map("exercise_order")
+  sets          Int?
+  reps          Int?
+  weight        Float?
+  duration      Int?
+  comment       String?
+
+  workoutPlan WorkoutPlan @relation(fields: [workoutPlanId], references: [id], onDelete: Cascade)
+  exercise    Exercise    @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@map("workoutplan_exercise")
+}
+
+model CompletedWorkout {
+  id            Int      @id @default(autoincrement())
+  userId        Int      @map("user_id")
+  workoutPlanId Int      @map("workoutplan_id")
+  completedAt   DateTime @default(now()) @map("completed_at")
+  durationMin   Int?     @map("duration_min")
+  notes         String?
+
+  user        User              @relation(fields: [userId], references: [id])
+  workoutPlan WorkoutPlan       @relation(fields: [workoutPlanId], references: [id])
+  exercises   CompletedExercise[]
+
+  @@map("completed_workout")
+}
+
+model CompletedExercise {
+  id                 Int    @id @default(autoincrement())
+  completedWorkoutId Int    @map("completed_workout_id")
+  exerciseId         Int    @map("exercise_id")
+  setsCompleted      Int?   @map("sets_completed")
+  repsCompleted      Int?   @map("reps_completed")
+  weightUsed         Float? @map("weight_used")
+  durationMin        Int?   @map("duration_minutes")
+
+  completedWorkout CompletedWorkout @relation(fields: [completedWorkoutId], references: [id], onDelete: Cascade)
+  exercise         Exercise         @relation(fields: [exerciseId], references: [id])
+
+  @@map("completed_exercise")
+}
