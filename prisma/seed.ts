@@ -230,13 +230,13 @@ async function main() {
 
   // Exercise Locations
   const exerciseLocations = [
-    [34,1],[36,2],[37,1],[38,2],[39,2],[40,1],[41,2],[42,1],[43,2],[44,1],
-    [45,2],[46,2],[47,2],[48,1],[49,2],[50,1],[51,1],[52,2],[55,2],[56,2],
-    [57,1],[58,2],[59,1],[60,2],[61,1],[62,2],[63,2],[64,1],[65,2],[66,1],
-    [67,2],[68,1],[69,2],[70,1],[71,2],[72,1],[73,2],[74,2],[75,1],[76,2],
-    [77,2],[78,1],[79,1],[80,2],[81,2],[82,2],[90,1],[91,2],[92,1],[93,2],
-    [94,1],[94,2],[95,1],[95,2],[96,1],[96,2],[97,1],[97,2],[98,1],[98,2],
-    [99,1],[99,2],
+    [34, 1], [36, 2], [37, 1], [38, 2], [39, 2], [40, 1], [41, 2], [42, 1], [43, 2], [44, 1],
+    [45, 2], [46, 2], [47, 2], [48, 1], [49, 2], [50, 1], [51, 1], [52, 2], [55, 2], [56, 2],
+    [57, 1], [58, 2], [59, 1], [60, 2], [61, 1], [62, 2], [63, 2], [64, 1], [65, 2], [66, 1],
+    [67, 2], [68, 1], [69, 2], [70, 1], [71, 2], [72, 1], [73, 2], [74, 2], [75, 1], [76, 2],
+    [77, 2], [78, 1], [79, 1], [80, 2], [81, 2], [82, 2], [90, 1], [91, 2], [92, 1], [93, 2],
+    [94, 1], [94, 2], [95, 1], [95, 2], [96, 1], [96, 2], [97, 1], [97, 2], [98, 1], [98, 2],
+    [99, 1], [99, 2],
   ];
 
   await prisma.exerciseLocation.createMany({
@@ -248,39 +248,39 @@ async function main() {
 
   // Exercise Muscles
   const exerciseMuscles: [number, number, number, boolean][] = [
-    [5,34,7,true],[6,34,9,false],[11,36,7,true],[12,36,9,false],
-    [14,37,7,true],[15,37,9,false],[17,38,7,true],[18,38,9,false],
-    [20,39,8,true],[21,40,10,true],[22,41,10,true],[23,42,11,true],
-    [24,42,12,false],[26,43,11,true],[27,43,12,false],[29,44,11,true],
-    [30,44,7,false],[32,45,11,true],[33,45,7,false],[35,46,11,true],
-    [36,46,7,false],[41,48,20,true],[42,48,21,false],[43,48,22,false],
-    [44,49,20,true],[45,49,21,false],[46,49,22,false],[47,50,22,true],
-    [48,50,21,false],[49,50,20,false],[50,51,26,true],[51,51,25,false],
-    [52,51,28,false],[53,52,26,true],[54,52,25,false],[55,52,28,false],
-    [62,55,26,true],[63,55,25,true],[64,55,28,false],[65,56,26,true],
-    [66,56,25,false],[67,56,28,false],[68,57,26,true],[69,58,26,true],
-    [70,59,28,true],[71,59,27,false],[73,60,28,true],[74,60,27,false],
-    [76,61,25,true],[77,61,28,false],[79,62,25,true],[80,62,28,false],
-    [82,63,25,true],[83,63,28,false],[85,64,23,true],[86,65,23,true],
-    [87,66,24,true],[88,66,25,false],[90,67,24,true],[91,67,25,false],
-    [93,68,27,true],[94,69,27,true],[95,70,15,true],[96,71,15,true],
-    [97,72,16,true],[98,72,15,true],[99,72,14,true],[100,72,8,false],
-    [104,73,16,true],[105,73,15,true],[106,73,14,true],[107,73,8,false],
-    [111,74,16,true],[112,74,15,true],[113,74,14,true],[114,74,8,false],
-    [118,75,14,true],[119,75,12,false],[121,76,14,true],[122,76,12,false],
-    [124,77,18,true],[125,77,7,false],[127,78,18,true],[128,78,7,false],
-    [130,79,18,true],[131,79,8,false],[133,80,18,true],[134,80,8,false],
-    [136,81,19,true],[137,81,8,false],[139,82,17,true],[140,82,8,false],
-    [142,83,22,true],[143,83,21,false],[144,83,20,false],
-    [147,85,17,true],[148,85,8,false],[149,86,8,true],
-    [150,87,11,true],[151,87,7,false],[152,87,12,false],
-    [153,88,11,true],[154,88,7,false],[155,89,18,true],[156,89,8,false],
-    [157,94,26,true],[158,94,25,false],[159,95,10,true],[160,95,25,false],
-    [161,95,26,false],[162,96,18,true],[163,96,8,false],
-    [164,97,20,true],[165,97,22,false],[166,97,21,false],
-    [167,98,7,true],[168,99,11,true],[169,99,7,false],
-    [170,84,12,true],[171,84,7,false],[172,84,14,false],
-    [173,47,12,true],[174,47,7,false],[175,47,14,false],
+    [5, 34, 7, true], [6, 34, 9, false], [11, 36, 7, true], [12, 36, 9, false],
+    [14, 37, 7, true], [15, 37, 9, false], [17, 38, 7, true], [18, 38, 9, false],
+    [20, 39, 8, true], [21, 40, 10, true], [22, 41, 10, true], [23, 42, 11, true],
+    [24, 42, 12, false], [26, 43, 11, true], [27, 43, 12, false], [29, 44, 11, true],
+    [30, 44, 7, false], [32, 45, 11, true], [33, 45, 7, false], [35, 46, 11, true],
+    [36, 46, 7, false], [41, 48, 20, true], [42, 48, 21, false], [43, 48, 22, false],
+    [44, 49, 20, true], [45, 49, 21, false], [46, 49, 22, false], [47, 50, 22, true],
+    [48, 50, 21, false], [49, 50, 20, false], [50, 51, 26, true], [51, 51, 25, false],
+    [52, 51, 28, false], [53, 52, 26, true], [54, 52, 25, false], [55, 52, 28, false],
+    [62, 55, 26, true], [63, 55, 25, true], [64, 55, 28, false], [65, 56, 26, true],
+    [66, 56, 25, false], [67, 56, 28, false], [68, 57, 26, true], [69, 58, 26, true],
+    [70, 59, 28, true], [71, 59, 27, false], [73, 60, 28, true], [74, 60, 27, false],
+    [76, 61, 25, true], [77, 61, 28, false], [79, 62, 25, true], [80, 62, 28, false],
+    [82, 63, 25, true], [83, 63, 28, false], [85, 64, 23, true], [86, 65, 23, true],
+    [87, 66, 24, true], [88, 66, 25, false], [90, 67, 24, true], [91, 67, 25, false],
+    [93, 68, 27, true], [94, 69, 27, true], [95, 70, 15, true], [96, 71, 15, true],
+    [97, 72, 16, true], [98, 72, 15, true], [99, 72, 14, true], [100, 72, 8, false],
+    [104, 73, 16, true], [105, 73, 15, true], [106, 73, 14, true], [107, 73, 8, false],
+    [111, 74, 16, true], [112, 74, 15, true], [113, 74, 14, true], [114, 74, 8, false],
+    [118, 75, 14, true], [119, 75, 12, false], [121, 76, 14, true], [122, 76, 12, false],
+    [124, 77, 18, true], [125, 77, 7, false], [127, 78, 18, true], [128, 78, 7, false],
+    [130, 79, 18, true], [131, 79, 8, false], [133, 80, 18, true], [134, 80, 8, false],
+    [136, 81, 19, true], [137, 81, 8, false], [139, 82, 17, true], [140, 82, 8, false],
+    [142, 83, 22, true], [143, 83, 21, false], [144, 83, 20, false],
+    [147, 85, 17, true], [148, 85, 8, false], [149, 86, 8, true],
+    [150, 87, 11, true], [151, 87, 7, false], [152, 87, 12, false],
+    [153, 88, 11, true], [154, 88, 7, false], [155, 89, 18, true], [156, 89, 8, false],
+    [157, 94, 26, true], [158, 94, 25, false], [159, 95, 10, true], [160, 95, 25, false],
+    [161, 95, 26, false], [162, 96, 18, true], [163, 96, 8, false],
+    [164, 97, 20, true], [165, 97, 22, false], [166, 97, 21, false],
+    [167, 98, 7, true], [168, 99, 11, true], [169, 99, 7, false],
+    [170, 84, 12, true], [171, 84, 7, false], [172, 84, 14, false],
+    [173, 47, 12, true], [174, 47, 7, false], [175, 47, 14, false],
   ];
 
   await prisma.exerciseMuscle.createMany({
@@ -358,6 +358,111 @@ async function main() {
       },
     },
   });
+
+  // Body Measurements for Colin (userId: 3) - 3 months of data
+  const bodyMeasurements = [
+    // Weight (kg) - trending down from 82 to 78
+    { userId: 3, date: new Date("2025-12-01"), type: "weight", value: 82.0, unit: "kg" },
+    { userId: 3, date: new Date("2025-12-15"), type: "weight", value: 81.5, unit: "kg" },
+    { userId: 3, date: new Date("2026-01-01"), type: "weight", value: 81.0, unit: "kg" },
+    { userId: 3, date: new Date("2026-01-15"), type: "weight", value: 80.2, unit: "kg" },
+    { userId: 3, date: new Date("2026-02-01"), type: "weight", value: 79.5, unit: "kg" },
+    { userId: 3, date: new Date("2026-02-15"), type: "weight", value: 78.8, unit: "kg" },
+    { userId: 3, date: new Date("2026-02-24"), type: "weight", value: 78.3, unit: "kg" },
+    // Body fat (%) - trending down
+    { userId: 3, date: new Date("2025-12-01"), type: "bodyFat", value: 18.0, unit: "%" },
+    { userId: 3, date: new Date("2026-01-01"), type: "bodyFat", value: 17.2, unit: "%" },
+    { userId: 3, date: new Date("2026-02-01"), type: "bodyFat", value: 16.1, unit: "%" },
+    { userId: 3, date: new Date("2026-02-24"), type: "bodyFat", value: 15.5, unit: "%" },
+    // Waist (cm) - trending down
+    { userId: 3, date: new Date("2025-12-01"), type: "waist", value: 88, unit: "cm" },
+    { userId: 3, date: new Date("2026-01-01"), type: "waist", value: 86, unit: "cm" },
+    { userId: 3, date: new Date("2026-02-01"), type: "waist", value: 84, unit: "cm" },
+    { userId: 3, date: new Date("2026-02-24"), type: "waist", value: 82, unit: "cm" },
+    // Chest (cm)
+    { userId: 3, date: new Date("2025-12-01"), type: "chest", value: 98, unit: "cm" },
+    { userId: 3, date: new Date("2026-02-01"), type: "chest", value: 100, unit: "cm" },
+    // Arm (cm)
+    { userId: 3, date: new Date("2025-12-01"), type: "arm", value: 34, unit: "cm" },
+    { userId: 3, date: new Date("2026-02-01"), type: "arm", value: 35.5, unit: "cm" },
+  ];
+
+  await prisma.bodyMeasurement.createMany({ data: bodyMeasurements });
+
+  // Completed Workouts for Colin with per-set data
+  const workoutDates = [
+    new Date("2026-02-17T10:00:00"),
+    new Date("2026-02-19T09:30:00"),
+    new Date("2026-02-21T11:00:00"),
+    new Date("2026-02-23T10:00:00"),
+    new Date("2026-02-24T09:00:00"),
+  ];
+
+  for (let wi = 0; wi < workoutDates.length; wi++) {
+    const workout = await prisma.completedWorkout.create({
+      data: {
+        userId: 3,
+        workoutPlanId: 98,
+        completedAt: workoutDates[wi],
+        durationMin: 45 + Math.floor(Math.random() * 20),
+        totalVolume: 8000 + wi * 500 + Math.floor(Math.random() * 1000),
+      },
+    });
+
+    // Exercise 40 (Chest Press) - 3 sets
+    const ex1 = await prisma.completedExercise.create({
+      data: {
+        completedWorkoutId: workout.id,
+        exerciseId: 40,
+        setsCompleted: 3,
+        repsCompleted: 36,
+        weightUsed: 60 + wi * 2.5,
+      },
+    });
+    await prisma.completedSet.createMany({
+      data: [
+        { completedExerciseId: ex1.id, setNumber: 1, reps: 12, weight: 60 + wi * 2.5, setType: "normal" },
+        { completedExerciseId: ex1.id, setNumber: 2, reps: 12, weight: 60 + wi * 2.5, setType: "normal" },
+        { completedExerciseId: ex1.id, setNumber: 3, reps: 10, weight: 60 + wi * 2.5, setType: "normal" },
+      ],
+    });
+
+    // Exercise 96 (Lat Pulldown) - 3 sets
+    const ex2 = await prisma.completedExercise.create({
+      data: {
+        completedWorkoutId: workout.id,
+        exerciseId: 96,
+        setsCompleted: 3,
+        repsCompleted: 34,
+        weightUsed: 50 + wi * 2.5,
+      },
+    });
+    await prisma.completedSet.createMany({
+      data: [
+        { completedExerciseId: ex2.id, setNumber: 1, reps: 12, weight: 50 + wi * 2.5, setType: "normal" },
+        { completedExerciseId: ex2.id, setNumber: 2, reps: 12, weight: 50 + wi * 2.5, setType: "normal" },
+        { completedExerciseId: ex2.id, setNumber: 3, reps: 10, weight: 50 + wi * 2.5, setType: "normal" },
+      ],
+    });
+
+    // Exercise 37 (Leg Press) - 3 sets
+    const ex3 = await prisma.completedExercise.create({
+      data: {
+        completedWorkoutId: workout.id,
+        exerciseId: 37,
+        setsCompleted: 3,
+        repsCompleted: 30,
+        weightUsed: 120 + wi * 5,
+      },
+    });
+    await prisma.completedSet.createMany({
+      data: [
+        { completedExerciseId: ex3.id, setNumber: 1, reps: 10, weight: 120 + wi * 5, setType: "normal" },
+        { completedExerciseId: ex3.id, setNumber: 2, reps: 10, weight: 120 + wi * 5, setType: "normal" },
+        { completedExerciseId: ex3.id, setNumber: 3, reps: 10, weight: 120 + wi * 5, setType: "normal" },
+      ],
+    });
+  }
 
   console.log("Seeding complete!");
 }

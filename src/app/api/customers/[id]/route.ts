@@ -15,6 +15,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
         birthdate: true,
         goal: true,
         createdAt: true,
+        weeklyTrainingGoal: true,
+        fitnessLevel: true,
+        height: true,
+        activityLevel: true,
       },
     });
 
@@ -32,6 +36,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
         birthdate: user.birthdate,
         goal: user.goal || "none",
         created_at: user.createdAt.toISOString(),
+        weeklyTrainingGoal: user.weeklyTrainingGoal,
+        fitnessLevel: user.fitnessLevel,
+        height: user.height,
+        activityLevel: user.activityLevel,
       },
     });
   } catch (error) {
@@ -48,11 +56,16 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
 
   try {
     const body = await req.json();
-    const { goal } = body;
+    const { goal, firstname, surname } = body;
+
+    const updateData: Record<string, unknown> = {};
+    if (goal !== undefined) updateData.goal = goal;
+    if (firstname !== undefined) updateData.firstname = firstname;
+    if (surname !== undefined) updateData.surname = surname;
 
     const user = await prisma.user.update({
       where: { id: parseInt(id) },
-      data: { goal },
+      data: updateData,
       select: {
         id: true,
         firstname: true,

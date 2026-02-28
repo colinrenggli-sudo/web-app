@@ -47,6 +47,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
               email: user.email,
               name: `${user.firstname} ${user.surname}`,
               role: "user",
+              onboardingCompleted: user.onboardingCompleted,
             };
           }
         }
@@ -60,6 +61,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (user) {
         token.role = (user as any).role;
         token.userId = user.id;
+        token.onboardingCompleted = (user as any).onboardingCompleted ?? false;
       }
       return token;
     },
@@ -67,6 +69,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (session.user) {
         (session.user as any).role = token.role;
         (session.user as any).id = token.userId;
+        (session.user as any).onboardingCompleted = token.onboardingCompleted;
       }
       return session;
     },

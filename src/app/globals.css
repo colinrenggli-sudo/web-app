@@ -2,33 +2,113 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   BRAND COLOR SYSTEM
+   To rebrand the entire app, change ONLY the two values below:
+   --brand-h  (Hue: 0=red, 120=green, 217=blue, 263=violet, 330=pink)
+   --brand-s  (Saturation: 0%=grey, 100%=vivid)
+   ============================================================ */
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 240 10% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 10%;
-    --primary: 263 70% 50%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 260 20% 96%;
-    --secondary-foreground: 263 70% 50%;
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
-    --accent: 263 70% 96%;
-    --accent-foreground: 263 70% 50%;
-    --destructive: 0 84% 60%;
+    /* === BRAND IDENTITY (edit these 2 to rebrand) === */
+    --brand-h: 263;
+    --brand-s: 70%;
+
+    /* === Derived brand palette (auto-calculated) === */
+    --brand-50:  var(--brand-h) var(--brand-s) 98%;
+    --brand-100: var(--brand-h) var(--brand-s) 95%;
+    --brand-200: var(--brand-h) var(--brand-s) 90%;
+    --brand-300: var(--brand-h) var(--brand-s) 80%;
+    --brand-400: var(--brand-h) var(--brand-s) 65%;
+    --brand-500: var(--brand-h) var(--brand-s) 55%;
+    --brand-600: var(--brand-h) var(--brand-s) 50%;
+    --brand-700: var(--brand-h) var(--brand-s) 42%;
+    --brand-800: var(--brand-h) var(--brand-s) 33%;
+    --brand-900: var(--brand-h) var(--brand-s) 23%;
+
+    /* === Semantic UI tokens === */
+    --background:          0 0% 100%;
+    --background-subtle:   0 0% 98%;
+    --foreground:          240 10% 10%;
+    --foreground-muted:    240 4% 46%;
+    --foreground-subtle:   240 4% 65%;
+
+    --card:                0 0% 100%;
+    --card-foreground:     240 10% 10%;
+
+    --popover:             0 0% 100%;
+    --popover-foreground:  240 10% 10%;
+
+    --primary:             var(--brand-600);
+    --primary-foreground:  0 0% 100%;
+    --primary-hover:       var(--brand-700);
+
+    --secondary:           var(--brand-100);
+    --secondary-foreground: var(--brand-600);
+
+    --muted:               240 5% 96%;
+    --muted-foreground:    240 4% 46%;
+
+    --accent:              var(--brand-100);
+    --accent-foreground:   var(--brand-600);
+
+    --destructive:         0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 263 70% 50%;
-    --radius: 1rem;
-    --chart-1: 263 70% 50%;
+
+    --border:              240 6% 90%;
+    --input:               240 6% 90%;
+    --ring:                var(--brand-600);
+    --radius:              1rem;
+
+    /* === Status colors (change if needed) === */
+    --success:             142 76% 36%;
+    --success-foreground:  0 0% 100%;
+    --warning:             38 92% 50%;
+    --warning-foreground:  0 0% 100%;
+    --info:                217 91% 60%;
+    --info-foreground:     0 0% 100%;
+
+    /* === Chart colors === */
+    --chart-1: var(--brand-600);
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
+  }
+
+  /* === DARK MODE === */
+  .dark {
+    --background:          222 47% 8%;
+    --background-subtle:   222 47% 11%;
+    --foreground:          210 40% 95%;
+    --foreground-muted:    215 20% 65%;
+    --foreground-subtle:   215 15% 50%;
+
+    --card:                222 47% 11%;
+    --card-foreground:     210 40% 95%;
+
+    --popover:             222 47% 11%;
+    --popover-foreground:  210 40% 95%;
+
+    --primary:             var(--brand-500);
+    --primary-foreground:  0 0% 100%;
+    --primary-hover:       var(--brand-400);
+
+    --secondary:           var(--brand-900);
+    --secondary-foreground: var(--brand-300);
+
+    --muted:               217 33% 17%;
+    --muted-foreground:    215 20% 65%;
+
+    --accent:              var(--brand-900);
+    --accent-foreground:   var(--brand-300);
+
+    --destructive:         0 63% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border:              217 33% 20%;
+    --input:               217 33% 20%;
+    --ring:                var(--brand-500);
   }
 }
 
@@ -44,7 +124,7 @@
   }
 }
 
-/* Smooth transitions */
+/* PWA tap highlight */
 * {
   -webkit-tap-highlight-color: transparent;
 }
@@ -56,91 +136,128 @@
   }
 }
 
-/* Custom animations */
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
 @keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
 }
-
 @keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes bounceIn {
+  0%   { opacity: 0; transform: scale(0.3); }
+  50%  { opacity: 1; transform: scale(1.05); }
+  70%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+@keyframes pulseRing {
+  0%   { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+@keyframes timerPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.7; transform: scale(0.97); }
 }
 
-@keyframes pulse-soft {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
-}
+.animate-fade-in-up    { animation: fadeInUp 0.4s ease-out forwards; }
+.animate-fade-in       { animation: fadeIn 0.3s ease-out forwards; }
+.animate-scale-in      { animation: scaleIn 0.3s ease-out forwards; }
+.animate-slide-in-right { animation: slideInRight 0.3s ease-out forwards; }
+.animate-slide-in-left  { animation: slideInLeft 0.3s ease-out forwards; }
+.animate-bounce-in     { animation: bounceIn 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) forwards; }
+.animate-shake         { animation: shake 0.4s ease-in-out; }
+.animate-timer-pulse   { animation: timerPulse 1s ease-in-out infinite; }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.4s ease-out forwards;
-}
-
-.animate-scale-in {
-  animation: scaleIn 0.3s ease-out forwards;
-}
-
-.animate-slide-in-right {
-  animation: slideInRight 0.3s ease-out forwards;
-}
-
-/* Stagger children animations */
+/* Stagger children */
 .stagger-children > * {
   opacity: 0;
   animation: fadeInUp 0.4s ease-out forwards;
 }
 .stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
-.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.10s; }
 .stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
-.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.20s; }
 .stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
-.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.30s; }
 .stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
-.stagger-children > *:nth-child(8) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.40s; }
 
-/* Circular input styling */
+/* Pulse ring (rest timer finished) */
+.pulse-ring {
+  position: relative;
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid hsl(var(--primary));
+  animation: pulseRing 1s ease-out infinite;
+}
+
+/* ============================================================
+   COMPONENT HELPERS
+   ============================================================ */
+
+/* Glass card */
+.glass-card {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.6);
+}
+.dark .glass-card {
+  background: rgba(15,23,42,0.85);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Streak glow */
+.streak-glow {
+  box-shadow: 0 0 20px hsl(var(--brand-600) / 0.15),
+              0 0 40px hsl(var(--brand-600) / 0.05);
+}
+
+/* Circular number input */
 .circular-input {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, hsl(263 70% 50% / 0.08), hsl(263 70% 50% / 0.15));
-  border: 2px solid hsl(263 70% 50% / 0.2);
+  background: linear-gradient(135deg,
+    hsl(var(--brand-600) / 0.08),
+    hsl(var(--brand-600) / 0.15));
+  border: 2px solid hsl(var(--brand-600) / 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   transition: all 0.2s ease;
 }
-
 .circular-input:focus-within {
-  border-color: hsl(263 70% 50%);
-  box-shadow: 0 0 0 3px hsl(263 70% 50% / 0.15);
-  background: linear-gradient(135deg, hsl(263 70% 50% / 0.1), hsl(263 70% 50% / 0.2));
+  border-color: hsl(var(--brand-600));
+  box-shadow: 0 0 0 3px hsl(var(--brand-600) / 0.15);
 }
-
 .circular-input input {
   width: 40px;
   text-align: center;
@@ -149,46 +266,24 @@
   outline: none;
   font-size: 1.125rem;
   font-weight: 700;
-  color: hsl(263 70% 40%);
+  color: hsl(var(--brand-700));
 }
-
 .circular-input input::-webkit-inner-spin-button,
 .circular-input input::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-
 .circular-input input[type="number"] {
   -moz-appearance: textfield;
 }
 
-/* Glass card effect */
-.glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-}
-
 /* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: hsl(263 70% 50% / 0.2);
+  background: hsl(var(--brand-600) / 0.2);
   border-radius: 4px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(263 70% 50% / 0.4);
-}
-
-/* Streak badge */
-.streak-glow {
-  box-shadow: 0 0 20px hsl(263 70% 50% / 0.15), 0 0 40px hsl(263 70% 50% / 0.05);
+  background: hsl(var(--brand-600) / 0.4);
 }

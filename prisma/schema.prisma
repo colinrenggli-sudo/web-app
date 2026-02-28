@@ -8,18 +8,24 @@ datasource db {
 }
 
 model User {
-  id        Int       @id @default(autoincrement()) @map("user_id")
-  firstname String
-  surname   String
-  password  String
-  email     String    @unique
-  createdAt DateTime  @default(now()) @map("create_at")
-  goal      String?
-  problem   String?
-  birthdate String
+  id                   Int       @id @default(autoincrement()) @map("user_id")
+  firstname            String
+  surname              String
+  password             String
+  email                String    @unique
+  createdAt            DateTime  @default(now()) @map("create_at")
+  goal                 String?
+  problem              String?
+  birthdate            String
+  height               Float?
+  activityLevel        String?   @map("activity_level")
+  weeklyTrainingGoal   Int?      @default(3) @map("weekly_training_goal")
+  fitnessLevel         String?   @map("fitness_level")
+  onboardingCompleted  Boolean   @default(false) @map("onboarding_completed")
 
   workoutPlans      WorkoutPlan[]
   completedWorkouts CompletedWorkout[]
+  bodyMeasurements  BodyMeasurement[]
 
   @@map("User")
 }
@@ -191,6 +197,7 @@ model CompletedWorkout {
   workoutPlanId Int      @map("workoutplan_id")
   completedAt   DateTime @default(now()) @map("completed_at")
   durationMin   Int?     @map("duration_min")
+  totalVolume   Float?   @map("total_volume")
   notes         String?
 
   user        User              @relation(fields: [userId], references: [id])
@@ -208,9 +215,41 @@ model CompletedExercise {
   repsCompleted      Int?   @map("reps_completed")
   weightUsed         Float? @map("weight_used")
   durationMin        Int?   @map("duration_minutes")
+  notes              String?
 
   completedWorkout CompletedWorkout @relation(fields: [completedWorkoutId], references: [id], onDelete: Cascade)
   exercise         Exercise         @relation(fields: [exerciseId], references: [id])
+  sets             CompletedSet[]
 
   @@map("completed_exercise")
+}
+
+model CompletedSet {
+  id                  Int      @id @default(autoincrement())
+  completedExerciseId Int      @map("completed_exercise_id")
+  setNumber           Int      @map("set_number")
+  reps                Int?
+  weight              Float?
+  duration            Int?
+  setType             String   @default("normal") @map("set_type")
+  rpe                 Int?
+  restSeconds         Int?     @map("rest_seconds")
+  completedAt         DateTime @default(now()) @map("completed_at")
+
+  completedExercise CompletedExercise @relation(fields: [completedExerciseId], references: [id], onDelete: Cascade)
+
+  @@map("completed_set")
+}
+
+model BodyMeasurement {
+  id     Int      @id @default(autoincrement())
+  userId Int      @map("user_id")
+  date   DateTime @default(now())
+  type   String
+  value  Float
+  unit   String   @default("kg")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("body_measurement")
 }

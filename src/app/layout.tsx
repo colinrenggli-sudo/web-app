@@ -6,9 +6,18 @@ import { Providers } from "@/components/providers";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Fitness App",
+  title: "GymLink",
   description: "Dein persönlicher Trainingsbegleiter",
   manifest: "/manifest.json",
+  icons: {
+    icon: "/favicon.png",
+    apple: "/apple-touch-icon.png",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "GymLink",
+  },
 };
 
 export const viewport: Viewport = {

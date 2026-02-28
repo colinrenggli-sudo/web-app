@@ -316,8 +316,12 @@ export default function NewPlanPage() {
                 onClick={() => addExercise(ex)}
                 className="flex w-full items-center gap-3 rounded-2xl border border-gray-100 p-3 text-left hover:bg-violet-50 hover:border-violet-200 transition-all"
               >
-                <div className="h-10 w-10 rounded-xl bg-gray-100 flex items-center justify-center shrink-0">
-                  <Dumbbell className="h-4 w-4 text-gray-400" />
+                <div className="h-10 w-10 rounded-xl bg-gray-100 flex items-center justify-center shrink-0 overflow-hidden">
+                  {ex.image_path ? (
+                    <img src={ex.image_path} alt={ex.name} className="h-10 w-10 object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                  ) : (
+                    <Dumbbell className="h-4 w-4 text-gray-400" />
+                  )}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-gray-900 truncate">{ex.name}</p>

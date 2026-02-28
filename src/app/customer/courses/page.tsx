@@ -41,7 +41,7 @@ export default function CoursesPage() {
     <div className="pb-24">
       {/* Header */}
       <div className="px-5 pt-6 pb-2">
-        <h2 className="text-lg font-bold text-gray-900 tracking-tight">DeinLogo</h2>
+        <h2 className="text-lg font-bold text-gray-900 tracking-tight">GymLink</h2>
       </div>
 
       {/* Search */}
